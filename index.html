@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Creating Student entry Form to keep their records" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  </head>
+    <script defer src="./index.js"></script>
+    <title>Student Form</title>
+  </head>
+  <body>
+    <main class="main">
+        <!-- heading -->
+        <h1>Student Registration System</h1>
+        <!-- description -->
+         <p>This site is made to keep record of student by taking there details like their name,id,email and contact. Each student will have their unique ID number. Here you can delete records using delete button ad edit student records by clicking edit button, the student previous data will be fill in input fields and from there you can update record and submit them. </p>
+        <!-- container with two section right and left -->
+        <section class="split">
+            <!-- contain form to add student details -->
+            <article class="left">
+                <!-- form -->
+                <form class="form">
+                    <h3>Student Form</h3>
+                    <!-- student name field -->
+                    <div class="sname">
+                        <label for="sname">Student Name</label>
+                        <input type="text" name="sname" id="sname" required>
+                    </div>
+                    <!-- student id field -->
+                    <div class="sid">
+                        <label for="sid">Student ID</label>
+                        <input type="number" min="1" name="sid" id="sid" required>
+                    </div>
+                    <!-- student email field -->
+                    <div class="semail">
+                        <label for="semail">Student Email</label>
+                        <input type="email" name="semail" id="semail" required>
+                    </div>
+                    <!-- student mobile number field -->
+                    <div class="scontact">
+                        <label for="scontact">Student Contact No.</label>
+                        <input type="tel" name="scontact" id="scontact" required>
+                    </div>
+                </form>
+                <!-- message section where every error and info will pop up -->
+                <strong id="error" style="display: none;"></strong>
+                <button class="submitbtn" type="submit" onclick="onSubmit()">Submit</button>
+            </article>
+
+            <!-- this section contain the student details in table format -->
+            <article class="right">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Manage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody">
+                        <tr>
+                            <td>Dummy Name</td>
+                            <td>00</td>
+                            <td>dummyemail@gmail.com</td>
+                            <td>1234567890</td>
+                            <td><i class="fas fa-edit" style="color: blue;" onclick="onEdit()"></i><i class="fas fa-trash-alt" onclick="onDelete()" style="color: red;"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </article>
+        </section>
+    </main>
+  </body>
+</html>
